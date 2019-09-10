@@ -116,8 +116,7 @@ FUNCTION(tensor, fscanf) (FILE * stream, TYPE(tensor) * t)
       ATOMIC_IO tmp2;
       status = fscanf(stream, IN_FORMAT, &tmp1);
       status = fscanf(stream, IN_FORMAT, &tmp2);
-      *(&data[i]) = tmp1;
-      *(&(double)data[i]+1) = tmp2;
+      data[i] = tmp1 + tmp2 * I;
 #else
       ATOMIC_IO tmp;
       status = fscanf(stream, IN_FORMAT, &tmp) ;
