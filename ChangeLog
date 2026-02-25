@@ -1,3 +1,7 @@
-2004
-----
-Fixed bug with tensor_contract()
+2026-02-25  Jordi Burguet-Castell <j.burguet@upm.es>
+
+	* updated build system to make it work with GSL 2
+
+2004-11-06  Jordi Burguet-Castell <jbc@member.fsf.org>
+
+	* packaged library to be used with the GSL

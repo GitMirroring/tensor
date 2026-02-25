@@ -265,7 +265,6 @@ t[i1,i2,i3,...] with indices i=j.
 @chapter Examples
 
 @example
-#include <gsl/gsl.h>
 #include <tensor.h>
 
 #define RANK 3
@@ -289,7 +288,6 @@ int main (void)
         @{
           for (k = 0; k < DIMENSION; k++)
             @{
-              counter++;
               indices[0] = i;  indices[1] = j;  indices[2] = k;
               tensor_set (a, indices, 3 + i + 5 * j + 2 * k);
               tensor_set (b, indices, 3 + 2 * i + 4 * j + k);
@@ -335,7 +333,7 @@ int main (void)
 @end example
 
 Compile with:
-@code{gcc -o myprog -lgslcblas -lgsl -ltensor myprog.c}
+@code{gcc myprog.c -o myprog -lgsl -lgslcblas -lm -ltensor}
 
 @node References and Further Reading, GNU Free Documentation License, Examples, Top
 @chapter References and Further Reading

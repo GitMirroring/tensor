@@ -1,4 +1,4 @@
-Copyright (C) 2004, 2005, 2007, 2010 Jordi Burguet-Castell <jbc@member.fsf.org>
+Copyright (C) 2004, 2005, 2007, 2010, 2026 Jordi Burguet-Castell <j.burguet@upm.es>
 
 Copying and distribution of this file, with or without modification,
 are permitted in any medium without royalty provided the copyright
@@ -6,7 +6,7 @@ notice and this notice are preserved.
 
 This package  provides a library which is an extension for the
 GNU Scientific Library (GSL). The latest version can be found at
-http://savannah.nongnu.org/projects/tensor/
+https://savannah.nongnu.org/projects/tensor/
 
 It allows to define and manipulate tensors, multidimensional arrays of
 any order with the same dimension for every index. Tensors generalize
@@ -21,16 +21,17 @@ Its sister project is "marray", which defines a new type similar to tensor
 but with the arbitrary dimension for each index (for matrices, that would
 be rectangular matrices), but without the tensor operations defined. It is
 suited to work with data grids. "marray" can be found at
-http://savannah.nongnu.org/projects/marray/
+https://savannah.nongnu.org/projects/marray/
 
 To install this software you first need the GNU Scientific Library
-(GSL), that you can get from: http://sources.redhat.com/gsl/ . See the
+(GSL), that you can get from: https://www.gnu.org/software/gsl/ . See the
 detailed instructions in the file INSTALL in this same
 directory. Briefly, all you need to do is:
   ./configure
   make
   make install
-(for the last step you may need to be root).
+(for the last step you will likely need to be root, unless you used
+--prefix with ./configure to choose where it will be installed).
 
 If you took the files directly from the repository, you will need to
 run ./autogen.sh first. That is:
@@ -40,6 +41,6 @@ run ./autogen.sh first. That is:
   make install
 
 To use this library, compile your program with
-  gcc -o myprog -lgslcblas -lgsl -ltensor myprog.c
+  gcc myprog.c -o myprog -lgsl -lgslcblas -lm -ltensor
 
 That's it. Have fun!

@@ -17,10 +17,10 @@ dnl   51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA.
 
 dnl Process this file with autoconf to produce a configure script.
 
-AC_INIT
+AC_INIT([tensor],[2.0])
 
-AM_INIT_AUTOMAKE(tensor,1.00)
-AM_CONFIG_HEADER(config.h)
+AM_INIT_AUTOMAKE([gnu])
+AC_CONFIG_HEADERS([config.h])
 
 AC_PROG_MAKE_SET
 
@@ -31,8 +31,8 @@ dnl Checks for programs.
 AC_LANG(C)
 AC_PROG_CC
 AC_PROG_INSTALL
-
-AC_PROG_LIBTOOL
+AC_PROG_LN_S
+LT_INIT([win32-dll])
 
 dnl Check for libraries
 AC_CHECK_LIB(m,main,[],[
@@ -50,4 +50,10 @@ AC_CHECK_LIB(gsl,gsl_matrix_alloc,[],[
  exit -1
 ])
 
-AC_OUTPUT(src/Makefile Makefile)
+dnl
+AC_CONFIG_FILES([            \
+Makefile                     \
+src/Makefile                 \
+])
+
+AC_OUTPUT
