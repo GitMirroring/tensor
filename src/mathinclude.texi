@@ -1,10 +1,10 @@
 @c How to use the math macros
 @c ==========================
-@c 
+@c
 @c For simple expressions, simply use the @math{} command, e.g.
 @c
 @c     @math{\exp(x)/(1+x^2)}
-@c 
+@c
 @c but if the expression includes characters that need to be 'escaped'
 @c in texinfo, like '{' or '}', or needs different output for TeX and info,
 @c then use the following form,

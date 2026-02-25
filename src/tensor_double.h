@@ -173,7 +173,7 @@ tensor_position(const size_t * indices, const tensor * t)
 }
 
 
-extern inline 
+extern inline
 double
 tensor_get(const tensor * t, const size_t * indices)
 {
@@ -204,7 +204,7 @@ tensor_set(tensor * t, const size_t * indices, const double x)
 }
 
 
-extern inline 
+extern inline
 double *
 tensor_ptr(tensor * t, const size_t * indices)
 {
@@ -217,9 +217,9 @@ tensor_ptr(tensor * t, const size_t * indices)
 #endif
 
   return (double *) (t->data + position);
-} 
+}
 
-extern inline 
+extern inline
 const double *
 tensor_const_ptr(const tensor * t, const size_t * indices)
 {
@@ -232,7 +232,7 @@ tensor_const_ptr(const tensor * t, const size_t * indices)
 #endif
 
   return (const double *) (t->data + position);
-} 
+}
 
 #endif
 

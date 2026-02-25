@@ -165,7 +165,7 @@ tensor_complex_position(const size_t * indices, const tensor_complex * t)
 }
 
 
-extern inline 
+extern inline
 complex double
 tensor_complex_get(const tensor_complex * t, const size_t * indices)
 {
@@ -196,7 +196,7 @@ tensor_complex_set(tensor_complex * t, const size_t * indices, const complex dou
 }
 
 
-extern inline 
+extern inline
 complex double *
 tensor_complex_ptr(tensor_complex * t, const size_t * indices)
 {
@@ -209,9 +209,9 @@ tensor_complex_ptr(tensor_complex * t, const size_t * indices)
 #endif
 
   return (complex double *) (t->data + position);
-} 
+}
 
-extern inline 
+extern inline
 const complex double *
 tensor_complex_const_ptr(const tensor_complex * t, const size_t * indices)
 {
@@ -224,7 +224,7 @@ tensor_complex_const_ptr(const tensor_complex * t, const size_t * indices)
 #endif
 
   return (const complex double *) (t->data + position);
-} 
+}
 
 #endif
 

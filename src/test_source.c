@@ -1,17 +1,17 @@
 /* tensor/test_source.c
- * 
+ *
  * Copyright (C) 2002, 2003, 2004, 2007 Jordi Burguet-Castell
- * 
+ *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; either version 2 of the License, or (at
  * your option) any later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful, but
  * WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
  * General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to:
  *   Free Software Foundation, Inc.
@@ -79,10 +79,10 @@ FUNCTION(test, func) (void)
               }
           }
       }
-    
+
     gsl_test (status, NAME (tensor) "_set writes into array");
   }
-  
+
 
 
 
@@ -173,7 +173,7 @@ FUNCTION(test, func) (void)
     /* Test minimum */
     {
       BASE min = FUNCTION(tensor, min) (t);
-      
+
       gsl_test (min != exp_min,
                 NAME(tensor) "_min returns correct minimum value");
     }
@@ -255,7 +255,7 @@ FUNCTION(test, func) (void)
 
       if (imin[2] != exp_kmin)
         status = 1;
-      
+
       gsl_test (status,
                 NAME(tensor) "_minmax_index returns correct indices");
     }
@@ -283,7 +283,7 @@ FUNCTION(test, func) (void)
               }
           }
       }
-    
+
     /* Addition */
     FUNCTION(tensor, memcpy) (t, a);
     FUNCTION(tensor, add) (t, b);
@@ -307,14 +307,14 @@ FUNCTION(test, func) (void)
                 }
             }
         }
-      
+
       gsl_test(status, NAME(tensor) "_add tensor addition");
     }
 
     /* Subtraction */
     FUNCTION(tensor, memcpy) (t, a);
     FUNCTION(tensor, sub) (t, b);
-    
+
     {
       status = 0;
 
@@ -334,7 +334,7 @@ FUNCTION(test, func) (void)
                 }
             }
         }
-      
+
       gsl_test(status, NAME(tensor) "_sub tensor subtraction");
     }
 
@@ -361,7 +361,7 @@ FUNCTION(test, func) (void)
                 }
             }
         }
-      
+
       gsl_test(status,
                NAME(tensor) "_mul_elements elements multiplication");
     }
@@ -389,7 +389,7 @@ FUNCTION(test, func) (void)
                 }
             }
         }
-      
+
       gsl_test(status, NAME(tensor) "_div_elements elements division");
     }
 
@@ -485,20 +485,20 @@ FUNCTION(test, func) (void)
             {
               indices[0] = i;  indices[1] = j;  indices[2] = k;
               BASE x     = FUNCTION(tensor, get) (a,     indices);
-              
+
               indices[0] = j;  indices[1] = i;  indices[2] = k;
               BASE x_102 = FUNCTION(tensor, get) (a_102, indices);
-              
+
               indices[0] = k;  indices[1] = j;  indices[2] = i;
               BASE x_210 = FUNCTION(tensor, get) (a_210, indices);
-              
+
               indices[0] = i;  indices[1] = k;  indices[2] = j;
               BASE x_021 = FUNCTION(tensor, get) (a_021, indices);
-              
+
               if (x != x_102 || x != x_210 || x != x_021)
                 status = 1;
             }
-      
+
       gsl_test(status, NAME(tensor) "_swap_indices swaps indices");
 
       FUNCTION(tensor, free) (a_102);
@@ -549,7 +549,7 @@ FUNCTION(test, text) (void)
     status = 0;
 
     FUNCTION(tensor, fscanf) (f, tt);
-    
+
     counter = 0;
     for (i = 0; i < DIMENSION; i++)
       {
@@ -601,7 +601,7 @@ FUNCTION(test, binary) (void)
               }
           }
       }
-    
+
     FUNCTION(tensor, fwrite) (f, t);
     fclose (f);
   }
@@ -613,7 +613,7 @@ FUNCTION(test, binary) (void)
     status = 0;
 
     FUNCTION(tensor, fread) (f, tt);
-    
+
     counter = 0;
     for (i = 0; i < DIMENSION; i++)
       {
@@ -634,7 +634,7 @@ FUNCTION(test, binary) (void)
     fclose(f);
     FUNCTION(tensor, free) (tt);
   }
-  
+
   FUNCTION(tensor, free) (t);
 }
 
@@ -660,7 +660,7 @@ FUNCTION(test, trap) (void)
 
   gsl_test (!status,
             NAME (tensor) "_set traps 1st index above upper bound");
-  
+
 
   status = 0;
   indices[0] = 0;  indices[1] = DIMENSION+1;  indices[2] = 0;
@@ -675,7 +675,7 @@ FUNCTION(test, trap) (void)
 
   gsl_test (!status,
             NAME (tensor) "_set traps 3rd index above upper bound");
-  
+
 
   /* Overflow at upper bound */
 
@@ -709,7 +709,7 @@ FUNCTION(test, trap) (void)
 
   gsl_test (!status,
             NAME (tensor) "_get traps 1st index above upper bound");
-  
+
 
   status = 0;
   indices[0] = 0;  indices[1] = DIMENSION+1;  indices[2] = 0;
@@ -724,7 +724,7 @@ FUNCTION(test, trap) (void)
 
   gsl_test (!status,
             NAME (tensor) "_get traps 3rd index above upper bound");
-  
+
 
   /* Overflow at upper bound */
 

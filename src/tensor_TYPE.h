@@ -176,7 +176,7 @@ tensor_NAME_position(const size_t * indices, const tensor_NAME * t)
 }
 
 
-extern inline 
+extern inline
 TYPE
 tensor_NAME_get(const tensor_NAME * t, const size_t * indices)
 {
@@ -197,7 +197,7 @@ void
 tensor_NAME_set(tensor_NAME * t, const size_t * indices, const TYPE x)
 {
   size_t position;
-  
+
   position = tensor_NAME_position(indices, t);
 #if GSL_RANGE_CHECK
   if (position >= t->size)
@@ -208,7 +208,7 @@ tensor_NAME_set(tensor_NAME * t, const size_t * indices, const TYPE x)
 }
 
 
-extern inline 
+extern inline
 TYPE *
 tensor_NAME_ptr(tensor_NAME * t, const size_t * indices)
 {
@@ -224,7 +224,7 @@ tensor_NAME_ptr(tensor_NAME * t, const size_t * indices)
 }
 
 
-extern inline 
+extern inline
 const TYPE *
 tensor_NAME_const_ptr(const tensor_NAME * t, const size_t * indices)
 {
@@ -237,7 +237,7 @@ tensor_NAME_const_ptr(const tensor_NAME * t, const size_t * indices)
 #endif
 
   return (const TYPE *) (t->data + position);
-} 
+}
 
 #endif
 
