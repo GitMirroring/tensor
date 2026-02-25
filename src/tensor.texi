@@ -265,7 +265,7 @@ t[i1,i2,i3,...] with indices i=j.
 @chapter Examples
 
 @example
-#include <tensor.h>
+#include <tensor/tensor.h>
 
 #define RANK 3
 #define DIMENSION 5
@@ -334,6 +334,8 @@ int main (void)
 
 Compile with:
 @code{gcc myprog.c -o myprog -lgsl -lgslcblas -lm -ltensor}
+
+(Add @code{-I$TDIR/include -L$TDIR/lib} if necessary, with @code{$TDIR} the installation directory of tensor.)
 
 @node References and Further Reading, GNU Free Documentation License, Examples, Top
 @chapter References and Further Reading

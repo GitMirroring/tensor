@@ -19,7 +19,7 @@ lib_LTLIBRARIES = libtensor.la
 
 libtensor_la_SOURCES = tensor_utilities.c init.c tensor.c file.c swap.c copy.c minmax.c oper.c prop.c
 
-pkginclude_HEADERS = tensor.h tensor_char.h tensor_double.h tensor_float.h tensor_int.h tensor_long.h tensor_long_double.h tensor_short.h tensor_uchar.h tensor_uint.h tensor_ulong.h tensor_ushort.h tensor_complex_double.h
+pkginclude_HEADERS = tensor.h tensor_char.h tensor_double.h tensor_float.h tensor_int.h tensor_long.h tensor_long_double.h tensor_short.h tensor_uchar.h tensor_uint.h tensor_ulong.h tensor_ushort.h tensor_complex_double.h tensor_utilities.h
 
 
 check_PROGRAMS = test test_static
@@ -37,4 +37,4 @@ CLEANFILES = test.txt test.dat
 info_TEXINFOS = tensor.texi
 tensor_TEXINFOS = fdl-1.3.texi mathinclude.texi
 
-EXTRA_DIST = tensor_utilities.h templates_errfuncs.h templates_off.h templates_on.h copy_source.c file_source.c init_source.c minmax_source.c oper_source.c prop_source.c swap_source.c tensor_source.c test_source.c
+EXTRA_DIST = templates_errfuncs.h templates_off.h templates_on.h copy_source.c file_source.c init_source.c minmax_source.c oper_source.c prop_source.c swap_source.c tensor_source.c test_source.c
