@@ -57,7 +57,7 @@ size_t quick_pow(size_t x, unsigned int n)
  * Changes the absolute position ("n") in the tensor viewed as an array
  * to its set of indices ("digits"). The naming of the variables comes
  * from the fact that it is equivalent to a base change of number "n"
- * to "base".
+ * to base "base".
  *
  * It returns in the argument "digits" an array with digits[i] being
  * the ith digit of number n in base "base".
@@ -72,7 +72,7 @@ void position2index(unsigned int n_digits, size_t base, size_t n,
 
   for (i = 0; i < n_digits; i++)
     {
-      digits[i] = n - base * (n / base);
+      digits[i] = n % base;
       n /= base;
     }
 }
